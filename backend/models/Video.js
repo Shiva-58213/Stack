@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import User from './User.js'
+
 const videoSchema = mongoose.Schema({
     userId:{
         type:mongoose.Schema.Types.ObjectId,
@@ -20,9 +21,17 @@ const videoSchema = mongoose.Schema({
         type:String,
         required:true
     },
+    videoPublicId: {
+        type: String,
+        required: true
+    },
     thumbnailUrl:{
         type:String,
         required:true
+    },
+    thumbnailPublicId: {
+        type: String,
+        required: true
     },
     tags:{
         type:[String],

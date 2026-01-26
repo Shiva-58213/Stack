@@ -31,10 +31,8 @@ export async function deleteComment(req,res) {
 
 export async function getComments(req,res) {
     try {
-        const comment = await Comment.find({videoId:req.params.id}).sort({createdAt : -1});
-        return res.status(200).json({success:true,comment:{
-            ...comment._doc
-        }})
+        const comments = await Comment.find({videoId:req.params.id}).sort({createdAt : -1});
+        return res.status(200).json({success:true, comments})
     } catch (error) {
         console.log("Error in getComments Controller",error.message);
         return res.status(500).json({success:false,message:"Internal Server Error"})
